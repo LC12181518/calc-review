@@ -406,86 +406,255 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 </style><style>.mml-b{margin:.4em 0;overflow-x:auto;overflow-y:hidden;max-width:100%}.mml-i{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;white-space:nowrap;-webkit-overflow-scrolling:touch}math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif;font-size:1.02em}</style><style id="blockcss">
 /* ===== 区块化 ===== */
 .wrap{max-width:1000px}
-.chapter{background:#fff;border:1px solid #E1E9F4;border-radius:22px;padding:6px 22px 22px;margin:0 0 26px;box-shadow:0 12px 34px -26px rgba(27,42,65,.5);position:relative}
+.chapter{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:6px 22px 22px;margin:0 0 26px;box-shadow:var(--shadow-soft);position:relative}
 .chapter>.chead{margin:16px 0 10px;padding-bottom:10px;border-bottom:2px solid #EDF2F9}
-.chapter>.intro{background:#F7FAFE;border:1px dashed #D8E5F3;border-radius:12px;padding:10px 14px;margin:8px 0 6px;font-size:15.5px}
+.chapter>.intro{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 6px;font-size:15px}
 .nav .ngroup{background:#F6F9FD;border:1px solid #E5EEF9;border-radius:12px;padding:2px 6px 6px;margin:6px 4px 10px}
 .nav .ngroup .nsec{margin:8px 8px 2px}
-.grp{background:#F8FBFF;border:1px solid #E4EDF9;border-radius:16px;padding:4px 14px 12px;margin:16px 0 10px}
+.grp{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:4px 14px 12px;margin:16px 0 10px}
 .grp>.gh{margin:12px 0 6px;padding-bottom:8px;border-bottom:1px solid #E4EDF9}
-.grp .plate{background:#fff;border-left-width:4px;box-shadow:0 1px 3px rgba(27,42,65,.04)}
-.q>.stmt{position:relative;background:#F5F9FE;border:1px solid #E1EAF6;border-radius:12px;padding:26px 14px 11px;margin-top:8px}
+.grp .plate{background:var(--surface);border-left-width:3px;box-shadow:var(--shadow-soft)}
+.q>.stmt{position:relative;background:var(--surface-3);border:1px solid var(--line);border-radius:12px;padding:26px 14px 11px;margin-top:8px}
 .q>.stmt::before{content:"题干";position:absolute;left:12px;top:7px;font-size:11px;letter-spacing:1.5px;font-weight:800;color:#8CA0B8}
-.q>.ans{margin-top:12px;padding:12px 14px;background:#FCFDFF;border:1px solid #E6EEF8;border-top:1px solid #E6EEF8;border-radius:12px}
+.q>.ans{margin-top:12px;padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
 .q>.key{margin-top:12px}
 .q>.reveal{margin-top:12px}
 .mml-i.ovf{-webkit-mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.15));mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.15))}
-#end .plate{margin:12px 0;background:#F8FBFF}
+#end .plate{margin:12px 0;background:var(--surface-2)}
 @media(max-width:700px){
   .wrap{padding:0 12px 80px}
   .chapter{padding:2px 10px 14px;border-radius:16px;margin-bottom:16px}
   .chapter>.chead{padding-bottom:8px;margin:12px 0 8px}
   /* 手机上题型组不再套一层卡片，改用标题色块 + 分隔线，避免层层缩窄 */
   .grp{background:transparent;border:0;border-radius:0;padding:0;margin:16px 0 4px}
-  .grp>.gh{background:#EDF4FC;border:1px solid #DCE9F7;border-left:4px solid var(--deep);border-radius:10px;padding:8px 10px;margin:10px 0 8px}
+  .grp>.gh{background:var(--surface-3);border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:10px;padding:8px 10px;margin:10px 0 8px}
   .grp .plate{border-radius:10px}
   .q{padding:12px 11px 10px}
   .q>.stmt{padding:23px 10px 9px;font-size:16.6px}
   .q>.ans{padding:9px 10px}
-  .q>.key{padding:7px 10px}
+  .q .key{padding:8px 11px}
   .chapter>.intro{padding:9px 11px;font-size:15px}
   .plate{padding:10px 12px;font-size:14.4px}
 }
 </style>
+<script>
+try{var _t=localStorage.getItem('calc_theme_v1');if(_t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}
+</script>
+<style id="skin">
+/* ================= c-review 皮肤 ================= */
+:root{
+  --bg:#f3f6fb;--surface:#fff;--surface-2:#f7f9fc;--surface-3:#eef4fb;
+  --text:#152033;--muted:#637188;--line:#dfe7f2;--line-strong:#c9d7ea;
+  --primary:#1f4e79;--primary-2:#2e75b6;--primary-soft:#e9f2fb;
+  --green:#167349;--green-soft:#e8f7ef;--red:#b42318;--red-soft:#fff0ed;
+  --amber:#a96208;--amber-soft:#fff7e6;--violet:#6b4bb8;--violet-soft:#f1edfb;
+  --shadow:0 10px 30px rgba(31,78,121,.08);--shadow-soft:0 4px 14px rgba(31,78,121,.06);
+  --radius:18px;
+  /* 兼容旧变量 */
+  --deep:#1f4e79;--deep2:#2e75b6;--ink:#152033;--mute:#637188;--soft:#eef4fb;
+  --card:#fff;--gold:#a96208;--acc:#b42318;--grn:#167349;--r:16px;
+}
+[data-theme="dark"]{
+  --bg:#08101c;--surface:#0f1a2b;--surface-2:#0c1626;--surface-3:#14233a;
+  --text:#e8f0fc;--muted:#96a8c2;--line:#21314a;--line-strong:#304663;
+  --primary:#5fa8e8;--primary-2:#7bb9f0;--primary-soft:#142a42;
+  --green:#67d49d;--green-soft:#0f2a20;--red:#ff9c8f;--red-soft:#301713;
+  --amber:#f3c46a;--amber-soft:#302411;
+  --shadow:0 14px 38px rgba(0,0,0,.28);--shadow-soft:0 6px 18px rgba(0,0,0,.22);
+  --deep:#5fa8e8;--deep2:#7bb9f0;--ink:#e8f0fc;--mute:#96a8c2;--soft:#14233a;--card:#0f1a2b;--gold:#f3c46a;
+}
+html{scroll-behavior:smooth;scroll-padding-top:124px}
+.chapter,.grp,.q{scroll-margin-top:124px}
+body{background:var(--bg);color:var(--text);font:16.5px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-text-size-adjust:100%}
+.main{margin-left:0!important}
+.wrap,.barin{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+.wrap{padding-top:26px}
+.side,.scrim,.bar{display:none!important}
+a{color:var(--primary)}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;min-height:62px;padding:8px 20px;display:flex;align-items:center;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:11px;flex:0 0 auto;text-decoration:none;color:inherit}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;color:#fff;background:linear-gradient(145deg,#1f4e79,#2e75b6);font:800 19px/1 inherit;box-shadow:0 7px 16px rgba(31,78,121,.25)}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-text strong{font-size:15px;letter-spacing:.01em}
+.brand-text small{margin-top:3px;color:var(--muted);font-size:11px}
+.main-nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.main-nav::-webkit-scrollbar{display:none}
+.main-nav a{padding:8px 12px;border-radius:10px;color:var(--muted);font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.main-nav a:hover{background:var(--surface-3);color:var(--text)}
+.main-nav a.on{background:var(--primary-soft);color:var(--primary)}
+.topbar-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.topbar-sub{max-width:1180px;margin:0 auto;padding:0 20px 8px}
+.searchpanel{display:none;border-top:1px solid var(--line);background:var(--surface)}
+.searchpanel.on{display:block}
+.searchpanel .sbox{max-width:1180px;margin:0 auto;padding:10px 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 16px;border:1px solid transparent;border-radius:11px;background:var(--primary);color:#fff;font-weight:700;font-size:14px;line-height:1.2;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s,background .12s,border-color .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(31,78,121,.2)}
+.btn-primary{background:linear-gradient(135deg,#1f4e79,#2e75b6)}
+.btn-quiet{background:var(--surface);color:var(--text);border-color:var(--line)}
+.btn-quiet:hover{border-color:var(--line-strong);box-shadow:var(--shadow-soft)}
+.btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+.btn-small{min-height:34px;padding:6px 13px;font-size:13px;border-radius:9px}
+.icon-btn{min-height:34px;padding:6px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--muted);font-size:12.5px;cursor:pointer}
+.icon-btn:hover{color:var(--text);border-color:var(--line-strong)}
+.sbox{position:relative;flex:1;min-width:0;padding:0;margin:0}
+.sbox .sic{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.6}
+.sbox input{width:100%;box-sizing:border-box;min-height:36px;padding:7px 12px 7px 34px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--text);font-size:13.5px;outline:none}
+.sbox input:focus{border-color:var(--primary);background:var(--surface);box-shadow:0 0 0 3px var(--primary-soft)}
+.res{position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:52vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;display:none;z-index:70}
+.res.on{display:block}
+.ritem{display:flex;gap:8px;align-items:baseline;padding:8px 10px;border-radius:9px;font-size:13.5px;color:var(--text);text-decoration:none;line-height:1.5}
+.ritem:hover{background:var(--surface-3)}
+.ritem b{color:var(--primary);flex:0 0 auto}
+.res .empty{padding:14px;color:var(--muted);font-size:13px;text-align:center}
+.progwrap{display:flex;align-items:center;gap:9px;flex:0 0 auto;margin-left:6px}
+.proglabel{font-size:12px;color:var(--muted)}
+.pbar{width:120px;height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1f4e79,#2e75b6)}
+.prognum{font-size:12.5px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+
+/* 首页 hero */
+.hero{margin:6px 0 22px;padding:40px 40px 32px;border-radius:26px;color:#fff;background:radial-gradient(circle at 86% 12%,rgba(255,255,255,.16),transparent 21rem),linear-gradient(135deg,#173f68 0%,#1f5b91 55%,#327dbd 100%);box-shadow:0 20px 50px rgba(23,63,104,.2)}
+.hero h1{margin:4px 0 12px;font-size:clamp(28px,3.6vw,42px);line-height:1.15;letter-spacing:-.03em;font-weight:800}
+.hero h1 small{display:block;margin-top:10px;font-size:14px;font-weight:500;letter-spacing:.02em;opacity:.82}
+.hero .lead{max-width:680px;margin:0;color:rgba(255,255,255,.78);font-size:15px;line-height:1.85}
+.eyebrow{display:inline-flex;gap:7px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7);background:transparent;border:0;padding:0;margin:0 0 6px}
+.hstats{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.hs{min-width:104px;padding:10px 18px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.hs b{display:block;font-size:23px;line-height:1.2}
+.hs span{font-size:11.5px;opacity:.82}
+.hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero .btn-primary{background:#fff;color:#173f68;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.hero .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.24)}
+.hlegend{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:12px;line-height:1.8;opacity:.8}
+.hlegend b{color:#fff}
+
+/* 章节卡 */
+.chapter{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:8px 24px 24px;margin:0 0 22px;box-shadow:var(--shadow-soft)}
+.chead{margin:18px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
+.cnum{width:46px;height:46px;border-radius:13px;font-size:21px;background:linear-gradient(145deg,#1f4e79,#2e75b6);box-shadow:0 7px 16px rgba(31,78,121,.22)}
+.chead h2{margin:0;font-size:21px;letter-spacing:-.01em}
+.cmeta{margin-top:4px;font-size:12.5px;color:var(--muted)}
+.cmeta b{color:var(--primary)}
+.chapter>.intro{margin:12px 0 4px;padding:12px 15px;border:1px solid var(--line);border-left:3px solid var(--primary);border-radius:12px;background:var(--surface-2);font-size:14.5px;line-height:1.85}
+.chips{margin:14px 0 6px;gap:7px}
+.chips-l{font-size:11.5px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.chip{padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--primary);font-size:12.5px;text-decoration:none}
+.chip:hover{background:var(--primary-soft);border-color:var(--line-strong)}
+.chip b{font-weight:800}
+.grp{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:4px 16px 14px;margin:18px 0 10px}
+.gh{margin:14px 0 8px;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:17px;gap:9px}
+.gcode{background:var(--primary-soft);color:var(--primary);border:0;border-radius:8px;padding:2px 9px;font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.gtitle{font-weight:750}
+.gsub{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.plate{margin:12px 0 8px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--primary);border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.85}
+.plate .lb{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:var(--primary-soft);color:var(--primary);font-size:11.5px;font-weight:800;letter-spacing:.06em}
+
+/* 题卡 */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;margin:12px 0;box-shadow:var(--shadow-soft);transition:box-shadow .2s,border-color .2s}
+.q:hover{box-shadow:var(--shadow)}
+.q .qh{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.qid{background:var(--primary-soft);color:var(--primary);border-radius:8px;padding:1px 9px;font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.stars{color:#e3a33c}
+.stars i{opacity:.28;font-style:normal}
+.stars i.on{opacity:1}
+.master{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer}
+.master input{accent-color:var(--green);width:15px;height:15px}
+.q>.stmt{position:relative;margin-top:0;padding:26px 14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-3);font-size:16.5px;line-height:1.9;font-weight:500}
+.q>.stmt::before{content:"题干";position:absolute;left:13px;top:7px;font-size:10.5px;letter-spacing:.16em;font-weight:800;color:var(--muted)}
+.q>.ans{margin-top:12px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.proof .plabel{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--primary);color:#fff;font-size:13px;font-weight:800;margin-right:8px;vertical-align:top}
+.proof .plines{display:inline}
+.ln{padding:3px 0}
+.q .key{margin-top:12px;border:1px solid color-mix(in srgb,var(--amber) 30%,var(--line));background:var(--amber-soft);border-radius:12px;padding:9px 13px;color:var(--text)}
+.q .key .klabel{background:var(--amber);color:#fff;border-radius:6px;padding:1px 8px;font-size:11.5px;font-weight:800;letter-spacing:.06em;margin-right:8px}
+.q .key .kt{font-size:14px;line-height:1.8;color:var(--text)}
+.q>.reveal{display:none}
+body.hideans .q>.reveal{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 16px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:700;cursor:pointer}
+.q.revealed>.reveal{color:var(--muted)}
+.q.flash{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.q.done{border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
+.q.zz{border-left:4px solid var(--acc)}
+
+/* 弹窗 / 返回顶部 / 页脚 */
+.modal{background:rgba(8,16,28,.55)}
+.mcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.mcard .stmt{background:var(--surface-3);border:1px solid var(--line);border-radius:12px;padding:14px}
+.mcard .ans{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;max-height:46vh;overflow:auto}
+.mcard .mhead{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.mcard .mclose{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:9px;width:30px;height:30px;cursor:pointer}
+.mcard .mwhere{font-size:12px;color:var(--muted);margin-bottom:10px}
+.mcard .mfoot{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.badge{background:var(--red-soft);color:var(--red);border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700}
+.fab{background:var(--primary);box-shadow:0 10px 26px rgba(31,78,121,.35)}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.8;text-align:center}
+
+@media(max-width:980px){
+  html{scroll-padding-top:112px}
+  .chapter,.grp,.q{scroll-margin-top:112px}
+  .topbar-inner{flex-wrap:wrap;row-gap:6px;gap:12px;padding:8px 14px}
+  .brand-text small{display:none}
+  .topbar-actions{order:2;margin-left:auto;gap:6px}
+  .main-nav{order:3;width:100%;margin:0;gap:2px}
+  .main-nav a{padding:7px 9px;font-size:12.5px}
+  .topbar-sub{padding:0 14px 6px}
+  .searchpanel .sbox{padding:8px 14px}
+  .progwrap{margin-left:auto;order:2}
+  .pbar{width:74px}
+  .proglabel{display:none}
+  .wrap{padding:16px 14px 70px}
+  .hero{padding:26px 20px 24px;border-radius:20px}
+  .hero h1{font-size:26px}
+  .chapter{padding:4px 12px 16px;border-radius:18px;margin-bottom:16px}
+  .grp{padding:2px 9px 10px;border-radius:14px}
+  .q{padding:13px 12px 12px;border-radius:15px}
+  .q>.stmt{padding:23px 11px 10px;font-size:16px}
+  .q>.ans{padding:10px 11px}
+  .btn{padding:8px 12px;min-height:36px;font-size:13px}
+}
+</style>
 </head>
 <body>
-<aside class="side" id="side" aria-label="目录">
-  <div class="brand">
-    <div class="logo">微积分</div>
-    <div><b>微积分 · 证明题通关</b><small>郑大第四版上册 · 47 题 · 含反常积分专项</small></div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="回到首页">
+      <span class="brand-mark">微</span>
+      <span class="brand-text"><strong>微积分 · 证明题通关</strong><small>郑州大学《高等数学》第四版 · 上册 47 题</small></span>
+    </a>
+    <div class="progwrap"><span class="proglabel">掌握进度</span><div class="pbar"><i id="progBar" style="width:0%"></i></div><span class="prognum" id="progTxt">0 / 47</span></div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btnSearch" type="button" aria-label="搜索题目">🔍 搜索</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色模式">深色</button>
+      <button type="button" class="btn btn-quiet btn-small" id="btnHide" aria-pressed="false"><span class="tx">隐藏解答</span></button>
+      <button type="button" class="btn btn-primary btn-small" id="btnRand">🎲 抽一题</button>
+    </div>
   </div>
-  <div class="prog">
-    <div class="prog-top"><span>掌握进度</span><span id="progTxt">0 / 47</span></div>
-    <div class="pbar"><i id="progBar" style="width: 0%;"></i></div>
+  <div class="topbar-sub">
+    <nav class="nav main-nav" aria-label="章节导航">
+      <a href="#top" data-target="top" class="n1 on">首页</a>
+      <a href="#gang" data-target="gang" class="n1">总纲</a>
+      <a href="#ch1" data-target="ch1" class="n1" title="第 1 章 函数、极限与连续">1 极限</a>
+      <a href="#ch2" data-target="ch2" class="n1" title="第 2 章 导数与微分">2 导数</a>
+      <a href="#ch3" data-target="ch3" class="n1" title="第 3 章 中值定理与导数应用">3 中值</a>
+      <a href="#ch4" data-target="ch4" class="n1" title="第 4 章 不定积分">4 不定积分</a>
+      <a href="#ch5" data-target="ch5" class="n1" title="第 5 章 定积分及其应用">5 定积分</a>
+      <a href="#ch6" data-target="ch6" class="n1" title="第 6 章 常微分方程">6 微分方程</a>
+      <a href="#ch7" data-target="ch7" class="n1" title="第 7 章 反常积分专项">7 反常积分</a>
+      <a href="#end" data-target="end" class="n1">附录</a>
+    </nav>
   </div>
-  <div class="sbox">
-    <span class="sic">🔍</span>
-    <input id="qin" type="search" placeholder="搜题号或关键词：3.14 / 罗尔 / 区间再现" autocomplete="off" enterkeyhint="search">
-    <div class="res" id="res"></div>
+  <div class="searchpanel" id="searchpanel">
+    <div class="sbox">
+      <span class="sic">🔍</span>
+      <input id="qin" type="search" placeholder="搜题号或关键词：3.14 / 罗尔 / 区间再现" autocomplete="off" enterkeyhint="search">
+      <div class="res" id="res"></div>
+    </div>
   </div>
-  <nav class="nav">
-<div class="ngroup">
-<div class="nsec">起点</div>
-<a href="#top" data-target="top" class="n1 on"><i class="nic">⌂</i><span>首页</span></a>
-<a href="#gang" data-target="gang" class="n1"><i class="nic">纲</i><span>总纲 · 四步写法</span></a>
-</div>
-<div class="ngroup">
-<div class="nsec">分章题库（按题型分块）</div>
-<a href="#ch1" data-target="ch1" class="n1" title="函数、极限与连续"><i class="nic">1</i><span>函数 · 极限 · 连续</span><em>5</em></a>
-<a href="#ch2" data-target="ch2" class="n1" title="导数与微分"><i class="nic">2</i><span>导数与微分</span><em>5</em></a>
-<a href="#ch3" data-target="ch3" class="n1" title="微分中值定理与导数的应用"><i class="nic">3</i><span>中值定理 · 导数应用</span><em>10</em></a>
-<a href="#ch4" data-target="ch4" class="n1" title="不定积分"><i class="nic">4</i><span>不定积分</span><em>4</em></a>
-<a href="#ch5" data-target="ch5" class="n1" title="定积分及其应用"><i class="nic">5</i><span>定积分及其应用</span><em>8</em></a>
-<a href="#ch6" data-target="ch6" class="n1" title="常微分方程"><i class="nic">6</i><span>常微分方程</span><em>5</em></a>
-<a href="#ch7" data-target="ch7" class="n1" title="反常积分专项（自编 10 题）"><i class="nic">7</i><span>反常积分专项</span><em>10</em></a>
-</div>
-<div class="ngroup">
-<div class="nsec">附录</div>
-<a href="#end" data-target="end" class="n1"><i class="nic">附</i><span>附录 · 辅助函数 / 速查</span></a>
-</div>
-  </nav>
-  <div class="sfoot"><b>说明</b>　第 3 章（中值定理）与第 5 章（定积分）是证明题主战场；<b>第 7 章反常积分专项</b>是按郑大 A/B 卷考法自编的 10 道模拟题（非原卷），计算题必背。附录含辅助函数构造库、必写句子与 4 道郑大真题索引。</div>
-</aside>
-<div class="scrim" id="scrim"></div>
+</header>
 
 <main class="main">
-  <div class="bar" id="bar"><div class="barin">
-    <button type="button" class="menu" id="btnMenu" aria-label="打开目录">☰</button>
-    <div class="cur" id="curName">首页</div>
-    <button type="button" class="tgl" id="btnHide" aria-pressed="false"><span>👁</span><span class="tx">隐藏解答</span></button>
-    <button type="button" class="btn sm" id="btnRand">🎲 抽一题</button>
-  </div></div>
-
   <div class="wrap">
     <section class="hero" id="top" data-spy="" data-name="首页">
   <div class="eyebrow">郑州大学《高等数学》第四版 · 上册 ｜ 微积分 A（I）期末范围</div>
@@ -877,7 +1046,7 @@ mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
 <strong>1.（2024 级 A 卷）</strong>设 <span class="mml-i"><math><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mn>1</mn></math></span>，证 <span class="mml-i"><math><mi>x</mi><msup><mi>e</mi><mrow data-mjx-texclass="ORD"><mo>−</mo><mi>x</mi></mrow></msup><mo>&gt;</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mi>x</mi></mfrac></mstyle><msup><mi>e</mi><mrow data-mjx-texclass="ORD"><mo>−</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow></msup></math></span>。<span class="mml-i"><math><mo accent="false" stretchy="false">→</mo></math></span> 本书 <strong>3.12</strong>；关键一步：取对数化 <span class="mml-i"><math><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>ln</mi><mo data-mjx-texclass="NONE">⁡</mo><mi>x</mi><mo>−</mo><mi>x</mi><mo>+</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>&gt;</mo><mn>0</mn></math></span>，<span class="mml-i"><math><msup><mi>g</mi><mo data-mjx-alternate="1">′</mo></msup><mo>=</mo><mo>−</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><msup><mi>x</mi><mn>2</mn></msup></mfrac><mo>≤</mo><mn>0</mn></math></span>，<span class="mml-i"><math><mi>g</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math></span>。</div><div class="ln"><strong>2.（2024 级 A 卷）</strong>证 <span class="mml-i"><math><msubsup><mo data-mjx-texclass="OP">∫</mo><mrow data-mjx-texclass="ORD"><mo>−</mo><mi>a</mi></mrow><mi>a</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="normal">d</mi></mrow><mi>x</mi><mo>=</mo><msubsup><mo data-mjx-texclass="OP">∫</mo><mn>0</mn><mi>a</mi></msubsup><mrow data-mjx-texclass="ORD"><mo minsize="1.2em" maxsize="1.2em">(</mo></mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>f</mi><mo stretchy="false">(</mo><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo><mrow data-mjx-texclass="ORD"><mo minsize="1.2em" maxsize="1.2em">)</mo></mrow><mrow data-mjx-texclass="ORD"><mi mathvariant="normal">d</mi></mrow><mi>x</mi></math></span>，并求 <span class="mml-i"><math><mi>I</mi><mo>=</mo><msubsup><mo data-mjx-texclass="OP">∫</mo><mrow data-mjx-texclass="ORD"><mo>−</mo><mn>1</mn></mrow><mn>1</mn></msubsup><mi>x</mi><mi>ln</mi><mo data-mjx-texclass="NONE">⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mi>x</mi></msup><mo stretchy="false">)</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="normal">d</mi></mrow><mi>x</mi></math></span>。<span class="mml-i"><math><mo accent="false" stretchy="false">→</mo></math></span> 本书 <strong>5.12</strong>；答案 <span class="mml-i"><math><mi>I</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle></math></span>；关键一步：<span class="mml-i"><math><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>f</mi><mo stretchy="false">(</mo><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math></span>。</div><div class="ln"><strong>3.（2025 级 A 卷）</strong>证 <span class="mml-i"><math><msubsup><mo data-mjx-texclass="OP">∫</mo><mn>0</mn><mi>π</mi></msubsup><mi>x</mi><mi>f</mi><mo stretchy="false">(</mo><mi>sin</mi><mo data-mjx-texclass="NONE">⁡</mo><mi>x</mi><mo stretchy="false">)</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="normal">d</mi></mrow><mi>x</mi><mo>=</mo><mi>π</mi><msubsup><mo data-mjx-texclass="OP">∫</mo><mn>0</mn><mrow data-mjx-texclass="ORD"><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>sin</mi><mo data-mjx-texclass="NONE">⁡</mo><mi>x</mi><mo stretchy="false">)</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="normal">d</mi></mrow><mi>x</mi></math></span>，并求 <span class="mml-i"><math><msubsup><mo data-mjx-texclass="OP">∫</mo><mn>0</mn><mi>π</mi></msubsup><mi>x</mi><msup><mi>sin</mi><mn>4</mn></msup><mo data-mjx-texclass="NONE">⁡</mo><mi>x</mi><mstyle scriptlevel="0"><mspace width="0.167em"></mspace></mstyle><mrow data-mjx-texclass="ORD"><mi mathvariant="normal">d</mi></mrow><mi>x</mi></math></span>。<span class="mml-i"><math><mo accent="false" stretchy="false">→</mo></math></span> 本书 <strong>5.13</strong>；答案 <span class="mml-i"><math><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>3</mn><msup><mi>π</mi><mn>2</mn></msup></mrow><mn>16</mn></mfrac></mstyle></math></span>；关键一步：<span class="mml-i"><math><mi>x</mi><mo>=</mo><mi>π</mi><mo>−</mo><mi>t</mi></math></span> 得 <span class="mml-i"><math><mn>2</mn><mi>I</mi><mo>=</mo><mi>π</mi><msubsup><mo data-mjx-texclass="OP">∫</mo><mn>0</mn><mi>π</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>sin</mi><mo data-mjx-texclass="NONE">⁡</mo><mi>x</mi><mo stretchy="false">)</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="normal">d</mi></mrow><mi>x</mi></math></span>，再砍半。</div><div class="ln"><strong>4.（2025 级 B 卷）</strong><span class="mml-i"><math><mi>f</mi></math></span> 在 <span class="mml-i"><math><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">]</mo></math></span> 连续、<span class="mml-i"><math><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math></span> 可导，<span class="mml-i"><math><mi>f</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math></span>，<span class="mml-i"><math><mi>f</mi><mo stretchy="false">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></math></span>；证（1）<span class="mml-i"><math><mi mathvariant="normal">∃</mi><mi>ξ</mi><mo>∈</mo><mo stretchy="false">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></math></span>，<span class="mml-i"><math><mi>f</mi><mo stretchy="false">(</mo><mi>ξ</mi><mo stretchy="false">)</mo><mo>=</mo><mi>ξ</mi></math></span>；（2）<span class="mml-i"><math><mi mathvariant="normal">∃</mi><mi>η</mi><mo>∈</mo><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>ξ</mi><mo stretchy="false">)</mo></math></span>，<span class="mml-i"><math><msup><mi>f</mi><mo data-mjx-alternate="1">′</mo></msup><mo stretchy="false">(</mo><mi>η</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>η</mi><mo stretchy="false">)</mo><mo>−</mo><mi>η</mi><mo>+</mo><mn>1</mn></math></span>。<span class="mml-i"><math><mo accent="false" stretchy="false">→</mo></math></span> 本书 <strong>3.29</strong>；关键一步：<span class="mml-i"><math><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>x</mi></math></span> 零点定理；<span class="mml-i"><math><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow data-mjx-texclass="ORD"><mo>−</mo><mi>x</mi></mrow></msup><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></math></span> 在 <span class="mml-i"><math><mo stretchy="false">[</mo><mn>0</mn><mo>,</mo><mi>ξ</mi><mo stretchy="false">]</mo></math></span> 上用罗尔。</div><div class="ln"><strong>规律</strong>：2024A 两题 <span class="mml-i"><math><mo>=</mo></math></span> 单调证不等式（<span class="mml-i"><math><mo>+</mo></math></span> 取对数）与对称区间；2025A <span class="mml-i"><math><mo>=</mo></math></span> 区间再现 <span class="mml-i"><math><mo>+</mo></math></span> 华里士；2025B <span class="mml-i"><math><mo>=</mo></math></span> 零点定理 <span class="mml-i"><math><mo>+</mo></math></span> 罗尔（辅助函数 <span class="mml-i"><math><msup><mi>e</mi><mrow data-mjx-texclass="ORD"><mo>−</mo><mi>x</mi></mrow></msup><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></math></span>）。<strong>2026 极可能仍在“区间再现/对称性”与“罗尔造 <span class="mml-i"><math><mi>F</mi></math></span>”之间轮换</strong>——两条主线必须各练 3 遍。</div></div>
 </div>
 </section>
-    <div class="foot">按郑州大学《高等数学》（第四版）上册章序整理（郑州大学《高等数学》第四版）｜ 微积分 A（I）期末范围 · 精选共 37 道常考题<br>公式为浏览器原生 MathML，无需联网也能正常显示；掌握进度与隐藏开关仅保存在本机浏览器。</div>
+    <div class="foot">按郑州大学《高等数学》第四版上册章序整理｜ 微积分 A（I）期末范围 · 47 题（37 道证明 + 10 道反常积分）<br>公式为浏览器原生 MathML，无需联网也能正常显示；掌握进度与隐藏开关仅保存在本机浏览器。</div>
   </div>
 </main>
 
@@ -1125,6 +1294,65 @@ if(window.MathJax&&window.MathJax.startup&&window.MathJax.startup.promise){
   document.addEventListener('click',function(e){
     if(e.target.closest('.reveal')||e.target.closest('.mchk'))setTimeout(fitMath,120);
   },true);
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('themeToggle');
+  function label(){ b.textContent = document.documentElement.dataset.theme==='dark' ? '浅色' : '深色'; }
+  label();
+  if(b) b.addEventListener('click',function(){
+    var dark = document.documentElement.dataset.theme==='dark';
+    if(dark){delete document.documentElement.dataset.theme;try{localStorage.setItem('calc_theme_v1','light');}catch(e){}}
+    else{document.documentElement.dataset.theme='dark';try{localStorage.setItem('calc_theme_v1','dark');}catch(e){}}
+    label();
+  });
+})();
+</script>
+<style>
+@media(max-width:640px){
+  html{scroll-padding-top:104px}
+  .chapter,.grp,.q{scroll-margin-top:104px}
+  .topbar-inner{flex-wrap:nowrap;gap:10px;padding:7px 12px;min-height:0}
+  .brand{gap:8px;min-width:0}
+  .brand-mark{width:32px;height:32px;border-radius:10px;font-size:16px}
+  .brand-text strong{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .progwrap{display:none}
+  .topbar-actions{gap:5px;margin-left:auto}
+  .topbar-actions .icon-btn,.topbar-actions .btn{min-height:32px;padding:0;width:32px;font-size:0;border-radius:9px}
+  .topbar-actions #btnRand{width:32px;padding:0}
+  #btnRand::before{content:"🎲";font-size:14px}
+  .brand-text{min-width:0;overflow:hidden}
+  .brand-text strong{max-width:150px}
+  #btnSearch::before{content:"🔍";font-size:14px}
+  #themeToggle::before{content:"🌓";font-size:14px}
+  #btnHide::before{content:"👁";font-size:14px}
+  #btnHide .tx{display:none}
+  .topbar-sub{padding:0 12px 6px}
+  .main-nav a{padding:6px 9px;font-size:12.5px}
+  .hstats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .hs{min-width:0;padding:9px 12px}
+  .hs b{font-size:20px}
+}
+</style>
+<script>
+(function(){
+  var btn=document.getElementById('btnSearch'), panel=document.getElementById('searchpanel'), inp=document.getElementById('qin');
+  if(btn&&panel){
+    btn.addEventListener('click',function(){
+      var on=panel.classList.toggle('on');
+      if(on&&inp)setTimeout(function(){inp.focus();},60);
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape')panel.classList.remove('on');
+    });
+    document.addEventListener('click',function(e){
+      if(!panel.classList.contains('on'))return;
+      if(panel.contains(e.target)||btn.contains(e.target))return;
+      if(document.getElementById('res')&&document.getElementById('res').contains(e.target))return;
+      panel.classList.remove('on');
+    });
+  }
 })();
 </script>
 </body></html>
